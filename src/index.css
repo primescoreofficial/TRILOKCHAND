@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --corporate-navy: #0b2545;
+    --corporate-navy-dark: #06182e;
+    --corporate-navy-light: #133a68;
+    --corporate-gold: #b8860b;
+    --corporate-gold-light: #d4af37;
+    --corporate-bg: #f8fafc;
+    --corporate-card-bg: #ffffff;
+    --corporate-text: #0f172a;
+    --corporate-slate: #334155;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+.font-serif-heading,
+.font-serif,
+.font-display-title,
+.font-sans-body,
+.font-sans {
+  font-family: 'Inter', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-code-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Premium Custom Corporate Utilities */
+.shadow-corporate {
+  box-shadow: 0 4px 20px -2px rgba(11, 37, 69, 0.06), 0 2px 6px -1px rgba(11, 37, 69, 0.03);
+}
+
+.shadow-corporate-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-corporate-hover:hover {
+  box-shadow: 0 14px 30px -4px rgba(11, 37, 69, 0.12), 0 4px 12px -2px rgba(11, 37, 69, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print styles for documents & checklists */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
