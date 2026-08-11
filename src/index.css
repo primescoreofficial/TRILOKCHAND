@@ -7,14 +7,14 @@
     --corporate-navy-light: #133a68;
     --corporate-gold: #b8860b;
     --corporate-gold-light: #d4af37;
-    --corporate-bg: #f8fafc;
+    --corporate-bg: #fafafc;
     --corporate-card-bg: #ffffff;
     --corporate-text: #0f172a;
     --corporate-slate: #334155;
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   }
 }
 
@@ -23,7 +23,7 @@
 .font-display-title,
 .font-sans-body,
 .font-sans {
-  font-family: 'Inter', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 .font-code-mono {
@@ -57,7 +57,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 40s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 
 .animate-marquee:hover {

@@ -1,22 +1,20 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Award,
   Calendar,
   Phone,
   MessageSquare,
   ArrowRight,
-  Calculator,
-  FileSpreadsheet,
+  ShieldCheck,
   CheckCircle2,
   Lock,
-  Download,
   MapPin,
-  TrendingUp,
-  ShieldCheck,
+  FileSpreadsheet,
+  Receipt,
   Building2,
-  FileCheck
+  Globe
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FIRM_DATA } from '../data/firmData';
 
 interface HeroProps {
@@ -28,328 +26,259 @@ interface HeroProps {
   scrollToSection: (id: string) => void;
 }
 
+const ROTATING_PHRASES = [
+  'Tax Litigation',
+  'Statutory Audits',
+  'GST Export Refunds',
+  'NRI FEMA Advisory',
+  'Corporate ROC Compliance',
+  'CMA Project Loans'
+];
+
 export const Hero: React.FC<HeroProps> = ({
   openAppointmentModal,
-  openCalculatorModal,
-  openChecklistModal,
-  openCalendarModal,
-  openBrochureModal,
 }) => {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentPhrase = ROTATING_PHRASES[phraseIndex];
+    let typingSpeed = isDeleting ? 40 : 80;
+
+    if (!isDeleting && displayedText === currentPhrase) {
+      // Pause at full word before deleting
+      const pauseTimer = setTimeout(() => {
+        setIsDeleting(true);
+      }, 1800);
+      return () => clearTimeout(pauseTimer);
+    }
+
+    if (isDeleting && displayedText === '') {
+      // Move to next word after deleting
+      setIsDeleting(false);
+      setPhraseIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setDisplayedText((prev) =>
+        isDeleting
+          ? currentPhrase.substring(0, prev.length - 1)
+          : currentPhrase.substring(0, prev.length + 1)
+      );
+    }, typingSpeed);
+
+    return () => clearTimeout(timer);
+  }, [displayedText, isDeleting, phraseIndex]);
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#FFFFFF] to-[#F1F5F9] text-slate-900 pt-8 pb-14 sm:pt-12 sm:pb-18 lg:pt-16 lg:pb-22 border-b border-slate-200">
-      {/* Delicate Custom SVG Background Grid & Ambient Geometry */}
-      <div className="absolute inset-0 pointer-events-none opacity-40">
-        <svg
-          className="absolute w-full h-full text-slate-200"
-          xmlns="http://www.w3.org/2000/svg"
-          width="100%"
-          height="100%"
-        >
+    <section className="relative bg-[#FAFAFC] text-slate-900 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24 border-b border-slate-200 overflow-hidden">
+      
+      {/* Background Architectural Grid Lines */}
+      <div className="absolute inset-0 pointer-events-none opacity-25">
+        <svg className="w-full h-full text-slate-300" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <pattern
-              id="hero-grid-pattern"
-              width="48"
-              height="48"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M 48 0 L 0 0 0 48"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.75"
-                strokeDasharray="2 4"
-              />
+            <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="1 3" />
             </pattern>
-            <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#B8860B" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="#0B2545" stopOpacity="0.02" />
-            </linearGradient>
           </defs>
-          <rect width="100%" height="100%" fill="url(#hero-grid-pattern)" />
-          <circle cx="85%" cy="20%" r="320" fill="url(#gold-gradient)" />
-          <circle cx="10%" cy="80%" r="280" fill="url(#gold-gradient)" />
+          <rect width="100%" height="100%" fill="url(#arch-grid)" />
         </svg>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-12">
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 space-y-12 lg:space-y-16">
+        
+        {/* 2-Column Hero Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
-          {/* Left Column: Value Proposition & Animated Typography */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="lg:col-span-7 space-y-6 text-left"
-          >
-            <div className="space-y-4">
-              
-              {/* Premium ICAI Badge with Pulsing Glow */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.1, duration: 0.4 }}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#B8860B]/30 text-[#0B2545] text-xs font-bold shadow-xs hover:border-[#B8860B] transition-colors"
+          {/* Left Column: Typing Headline & Core Narrative */}
+          <div className="lg:col-span-7 space-y-6 text-left">
+            
+            {/* Origin & Accreditation Pill */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-[#0B2545] text-xs font-bold shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#B8860B] animate-pulse" />
+              <span>EST. 2014</span>
+              <span className="text-slate-300">·</span>
+              <span>ICAI FELLOW MEMBER (FCA)</span>
+              <span className="text-slate-300">·</span>
+              <span className="text-[#B8860B]">DISA CERTIFIED</span>
+            </div>
+
+            {/* Dynamic Typewriter Headline */}
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2545] tracking-tight leading-[1.15]">
+              Chartered Accountancy,{' '}
+              <span className="inline-block text-[#B8860B] min-w-[200px] sm:min-w-[280px]">
+                {displayedText}
+                <span className="inline-block w-0.5 h-7 sm:h-9 bg-[#B8860B] ml-1 animate-pulse align-middle" />
+              </span>{' '}
+              & Strategic Advisory
+            </h1>
+
+            {/* Subheadline */}
+            <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-normal">
+              Serving Jodhpur enterprises, MSMEs, handicraft export houses, and global NRIs since 2014 with authoritative Income Tax scrutiny defense, GST export refunds, CARO statutory audits, and corporate legal compliance.
+            </p>
+
+            {/* Action Buttons */}
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                onClick={() => openAppointmentModal()}
+                className="px-6 py-3.5 rounded bg-[#0B2545] hover:bg-[#133A68] text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm min-h-[46px] cursor-pointer"
               >
-                <div className="w-2 h-2 rounded-full bg-[#B8860B] animate-pulse" />
-                <Award className="w-3.5 h-3.5 text-[#B8860B]" />
-                <span>ICAI FCA Fellow · DISA Certified Systems Auditor</span>
-              </motion.div>
+                <Calendar className="w-4 h-4 text-[#D4AF37]" />
+                <span>SCHEDULE CHAMBER MEETING</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
 
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2545] tracking-tight leading-[1.15]">
-                Chartered Accountancy,{' '}
-                <span className="relative inline-block text-[#0B2545]">
-                  Tax Litigation
-                  <svg
-                    className="absolute left-0 -bottom-1 w-full h-2 text-[#B8860B] opacity-70"
-                    viewBox="0 0 100 12"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M0,8 Q50,0 100,8"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      fill="none"
-                    />
-                  </svg>
-                </span>{' '}
-                & Strategic Advisory
-              </h1>
+              <a
+                href={`tel:${FIRM_DATA.contact.phone}`}
+                className="px-5 py-3.5 rounded bg-white border border-slate-300 hover:border-[#0B2545] text-[#0B2545] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs min-h-[46px]"
+              >
+                <Phone className="w-4 h-4 text-[#B8860B]" />
+                <span>CALL {FIRM_DATA.contact.phone}</span>
+              </a>
 
-              {/* Subheadline */}
-              <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-normal">
-                Empowering Jodhpur businesses, MSMEs, handicraft export houses, and global NRIs since 2014 with authoritative Income Tax scrutiny defense, GST refunds, CARO statutory audits, and corporate restructuring.
-              </p>
+              <a
+                href={`https://wa.me/${FIRM_DATA.contact.whatsapp.replace('+', '')}?text=${encodeURIComponent(
+                  FIRM_DATA.contact.whatsappMessage
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-3.5 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs min-h-[46px]"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>WHATSAPP</span>
+              </a>
             </div>
 
-            {/* Action Buttons with Framer Motion Micro-Interactions */}
-            <div className="space-y-4 pt-1">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <motion.button
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => openAppointmentModal()}
-                  className="px-6 py-3.5 rounded bg-[#0B2545] hover:bg-[#133A68] text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md shadow-[#0B2545]/15 min-h-[46px] cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4 text-[#D4AF37]" />
-                  <span>SCHEDULE CHAMBER MEETING</span>
-                  <ArrowRight className="w-4 h-4" />
-                </motion.button>
-
-                <motion.a
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  href={`tel:${FIRM_DATA.contact.phone}`}
-                  className="px-5 py-3.5 rounded bg-white border border-slate-300 hover:border-[#0B2545] text-[#0B2545] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs min-h-[46px]"
-                >
-                  <Phone className="w-4 h-4 text-[#B8860B]" />
-                  <span>CALL {FIRM_DATA.contact.phone}</span>
-                </motion.a>
-
-                <motion.a
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  href={`https://wa.me/${FIRM_DATA.contact.whatsapp.replace('+', '')}?text=${encodeURIComponent(
-                    FIRM_DATA.contact.whatsappMessage
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-3.5 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs min-h-[46px]"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>WHATSAPP</span>
-                </motion.a>
+            {/* Fiduciary Accreditations */}
+            <div className="pt-4 border-t border-slate-200/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600">
+              <div className="flex items-center gap-1.5 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#B8860B]" />
+                <span>ICAI Fellow Member (FCA)</span>
               </div>
-
-              {/* Fiduciary Credentials */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-slate-600 pt-3 border-t border-slate-200/80">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B8860B]" />
-                  <span className="font-semibold text-slate-800">ICAI Fellow Member (FCA)</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B8860B]" />
-                  <span className="font-semibold text-slate-800">DISA Systems Auditor</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5 text-[#B8860B]" />
-                  <span className="font-semibold text-slate-800">100% Confidentiality</span>
-                </div>
+              <div className="flex items-center gap-1.5 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#B8860B]" />
+                <span>DISA Systems Auditor</span>
+              </div>
+              <div className="flex items-center gap-1.5 font-medium">
+                <Lock className="w-4 h-4 text-[#B8860B]" />
+                <span>100% Confidentiality Guarantee</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Column: Managing Partner Card & Self-Service Matrix */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
-            className="lg:col-span-5"
-          >
-            <div className="bg-white/95 backdrop-blur-xs rounded-lg border border-slate-200/90 shadow-xl shadow-slate-200/60 p-5 sm:p-6 space-y-5 relative overflow-hidden">
-              {/* Subtle Top Golden Accent Line */}
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0B2545] via-[#B8860B] to-[#0B2545]" />
-
-              {/* Partner Card Header with SVG Seal Accents */}
-              <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#B8860B] flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#B8860B]" />
-                    <span>Managing Partner</span>
-                  </div>
-                  <div className="text-xl font-extrabold text-[#0B2545] mt-0.5">
-                    {FIRM_DATA.founder.name}
-                  </div>
-                  <div className="text-xs text-slate-600 font-mono mt-0.5">
-                    {FIRM_DATA.founder.qualifications}
-                  </div>
+          {/* Right Column: Executive Chambers Briefing Ledger */}
+          <div className="lg:col-span-5">
+            <div className="bg-white rounded-lg border border-slate-200 shadow-md p-6 sm:p-7 space-y-5 text-left">
+              
+              {/* Practice Leader Header */}
+              <div className="pb-4 border-b border-slate-100 space-y-1">
+                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B8860B] flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#B8860B]" />
+                  <span>MANAGING PARTNER & PRACTICE HEAD</span>
                 </div>
-
-                <div className="hidden sm:flex flex-col items-end text-right">
-                  <span className="text-[10px] font-bold uppercase text-slate-400">Firm Reg.</span>
-                  <span className="text-xs font-bold text-[#0B2545]">ICAI Member</span>
+                <div className="text-2xl font-extrabold text-[#0B2545]">
+                  CA Trilok Chand
+                </div>
+                <div className="text-xs text-slate-600 font-mono">
+                  FCA (Fellow Chartered Accountant) · DISA (ICAI)
                 </div>
               </div>
 
-              {/* Interactive Utilities Matrix */}
-              <div className="space-y-2.5">
-                <div className="text-xs font-bold text-[#0B2545] uppercase tracking-wider flex items-center justify-between">
-                  <span>Chamber Utilities & Tools</span>
-                  <span className="text-[10px] font-normal text-slate-500">Instant Access</span>
+              {/* Core Practice Areas Matrix */}
+              <div className="space-y-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#0B2545]">
+                  Specialized Retainer Disciplines:
                 </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <motion.button
-                    whileHover={{ y: -2, backgroundColor: '#FFFFFF' }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={openCalculatorModal}
-                    className="p-3 rounded bg-slate-50 border border-slate-200/80 hover:border-[#0B2545] hover:shadow-sm text-left transition-all group cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <Calculator className="w-4 h-4 text-[#B8860B]" />
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B2545] group-hover:translate-x-0.5 transition-all" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="p-2.5 rounded bg-slate-50 border border-slate-100 space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold text-xs text-[#0B2545]">
+                      <FileSpreadsheet className="w-3.5 h-3.5 text-[#B8860B]" />
+                      <span>Direct Tax Litigation</span>
                     </div>
-                    <div className="text-xs font-bold text-[#0B2545]">Tax Calculator</div>
-                    <div className="text-[10px] text-slate-500">Old vs New 115BAC</div>
-                  </motion.button>
+                    <p className="text-[11px] text-slate-500 leading-tight">
+                      Section 148 / 143(2) faceless assessments & CIT-Appeals.
+                    </p>
+                  </div>
 
-                  <motion.button
-                    whileHover={{ y: -2, backgroundColor: '#FFFFFF' }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={openCalendarModal}
-                    className="p-3 rounded bg-slate-50 border border-slate-200/80 hover:border-[#0B2545] hover:shadow-sm text-left transition-all group cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <Calendar className="w-4 h-4 text-[#B8860B]" />
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B2545] group-hover:translate-x-0.5 transition-all" />
+                  <div className="p-2.5 rounded bg-slate-50 border border-slate-100 space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold text-xs text-[#0B2545]">
+                      <Receipt className="w-3.5 h-3.5 text-[#B8860B]" />
+                      <span>GST Export Refunds</span>
                     </div>
-                    <div className="text-xs font-bold text-[#0B2545]">Due Dates 24-25</div>
-                    <div className="text-[10px] text-slate-500">ITR, GST, ROC, TDS</div>
-                  </motion.button>
+                    <p className="text-[11px] text-slate-500 leading-tight">
+                      Zero-rated LUT filings & RFD-01 sanction for exporters.
+                    </p>
+                  </div>
 
-                  <motion.button
-                    whileHover={{ y: -2, backgroundColor: '#FFFFFF' }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={openChecklistModal}
-                    className="p-3 rounded bg-slate-50 border border-slate-200/80 hover:border-[#0B2545] hover:shadow-sm text-left transition-all group cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <FileSpreadsheet className="w-4 h-4 text-[#B8860B]" />
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B2545] group-hover:translate-x-0.5 transition-all" />
+                  <div className="p-2.5 rounded bg-slate-50 border border-slate-100 space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold text-xs text-[#0B2545]">
+                      <Building2 className="w-3.5 h-3.5 text-[#B8860B]" />
+                      <span>Statutory Audits</span>
                     </div>
-                    <div className="text-xs font-bold text-[#0B2545]">Doc Checklists</div>
-                    <div className="text-[10px] text-slate-500">Pvt Ltd, GST, ITR PDF</div>
-                  </motion.button>
+                    <p className="text-[11px] text-slate-500 leading-tight">
+                      Companies Act Schedule III & Form 3CD tax audits.
+                    </p>
+                  </div>
 
-                  <motion.button
-                    whileHover={{ y: -2, backgroundColor: '#FFFFFF' }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={openBrochureModal}
-                    className="p-3 rounded bg-slate-50 border border-slate-200/80 hover:border-[#0B2545] hover:shadow-sm text-left transition-all group cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <Download className="w-4 h-4 text-[#B8860B]" />
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B2545] group-hover:translate-x-0.5 transition-all" />
+                  <div className="p-2.5 rounded bg-slate-50 border border-slate-100 space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold text-xs text-[#0B2545]">
+                      <Globe className="w-3.5 h-3.5 text-[#B8860B]" />
+                      <span>NRI FEMA Advisory</span>
                     </div>
-                    <div className="text-xs font-bold text-[#0B2545]">Firm Profile</div>
-                    <div className="text-[10px] text-slate-500">Official Profile PDF</div>
-                  </motion.button>
+                    <p className="text-[11px] text-slate-500 leading-tight">
+                      Form 13 lower TDS certificates & 15CA/15CB remittances.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Location & Appointment Note */}
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-600 flex items-center gap-1.5">
+              {/* Physical Office Address & Appointment CTA */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div className="flex items-center gap-1.5 text-slate-600">
                   <MapPin className="w-3.5 h-3.5 text-[#B8860B]" />
                   <span>Paota C-Road, Jodhpur Chambers</span>
-                </span>
+                </div>
                 <button
                   onClick={() => openAppointmentModal()}
-                  className="text-[#0B2545] hover:text-[#B8860B] font-bold uppercase tracking-wider text-[11px] flex items-center gap-1"
+                  className="text-[#0B2545] hover:text-[#B8860B] font-bold text-xs uppercase tracking-wider flex items-center gap-1 cursor-pointer"
                 >
                   <span>Book Slot</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Key Practice Statistics Bar with Animated Hover Depth */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="pt-4 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4"
-        >
-          {[
-            {
-              metric: '10+ Years',
-              label: 'Continuous Practice',
-              desc: 'Established 2014 in Jodhpur',
-              icon: Building2
-            },
-            {
-              metric: '1,000+',
-              label: 'Active Clients',
-              desc: 'Exporters, MSMEs & HNIs',
-              icon: ShieldCheck
-            },
-            {
-              metric: '99.8%',
-              label: 'On-Time Filings',
-              desc: 'Zero default record',
-              icon: FileCheck
-            },
-            {
-              metric: '₹350+ Cr',
-              label: 'Loan & Tax Portfolios',
-              desc: 'CMA & Audit Volume',
-              icon: TrendingUp
-            }
-          ].map((stat, idx) => (
-            <motion.div
-              key={idx}
-              whileHover={{ y: -3, boxShadow: '0 8px 20px -4px rgba(11,37,69,0.08)' }}
-              className="p-4 rounded-lg bg-white border border-slate-200/90 text-left space-y-1 shadow-xs transition-all relative overflow-hidden group"
-            >
-              <div className="absolute top-0 left-0 bottom-0 w-1 bg-[#0B2545] group-hover:bg-[#B8860B] transition-colors" />
-              <div className="flex items-center justify-between">
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">
-                  {stat.metric}
-                </div>
-                <stat.icon className="w-4 h-4 text-slate-300 group-hover:text-[#B8860B] transition-colors" />
-              </div>
-              <div className="font-bold text-slate-800 text-xs uppercase tracking-wider">
-                {stat.label}
-              </div>
-              <div className="text-[11px] text-slate-500">
-                {stat.desc}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+        {/* Bottom Practice Metric Bar */}
+        <div className="pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="space-y-1 text-left">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">10+ Years</div>
+            <div className="text-xs font-bold text-slate-800 uppercase tracking-wider">Independent Practice</div>
+            <div className="text-[11px] text-slate-500">Established 2014 in Jodhpur</div>
+          </div>
+
+          <div className="space-y-1 text-left">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">1,000+</div>
+            <div className="text-xs font-bold text-slate-800 uppercase tracking-wider">Active Clients</div>
+            <div className="text-[11px] text-slate-500">Exporters, MSMEs, HNIs & NRIs</div>
+          </div>
+
+          <div className="space-y-1 text-left">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">99.8%</div>
+            <div className="text-xs font-bold text-slate-800 uppercase tracking-wider">Timely Compliance</div>
+            <div className="text-[11px] text-slate-500">Zero default statutory track record</div>
+          </div>
+
+          <div className="space-y-1 text-left">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#0B2545]">₹350+ Cr</div>
+            <div className="text-xs font-bold text-slate-800 uppercase tracking-wider">Portfolios Handled</div>
+            <div className="text-[11px] text-slate-500">Audit, CMA Data & Tax Volume</div>
+          </div>
+        </div>
       </div>
     </section>
   );
