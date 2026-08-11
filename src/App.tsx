@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
+import { HomeServicesMinimal } from './components/HomeServicesMinimal';
+import { HomeSectorsMinimal } from './components/HomeSectorsMinimal';
 import { ServicesSection } from './components/ServicesSection';
 import { IndustriesSection } from './components/IndustriesSection';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
@@ -92,10 +94,10 @@ export default function App() {
         toggleDarkMode={toggleDarkMode}
       />
 
-      {/* Main Page Routing & Content with Smooth Framer Motion Transitions */}
+      {/* Main Page Routing & Content */}
       <main className="flex-grow">
         <AnimatePresence mode="wait">
-          {/* ================= PAGE: HOME ================= */}
+          {/* ================= PAGE: HOME (MINIMAL & STREAMLINED) ================= */}
           {currentView === 'home' && (
             <motion.div
               key="home"
@@ -119,45 +121,21 @@ export default function App() {
                 scrollToSection={scrollToSection}
               />
 
-              {/* Quick About Overview Strip */}
-              <section className="py-12 bg-white border-b border-slate-200">
-                <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-                  <div className="space-y-1 text-center md:text-left">
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-[#B8860B]">
-                      Practicing Since 2014 in Jodhpur
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#0B2545]">
-                      Trusted by 1000+ Businesses, Exporters & NRI Investors
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-                      Spearheaded by CA Trilok Chand (FCA, DISA), delivering statutory compliance, Income Tax scrutiny representation, and corporate advisory.
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-3 shrink-0">
-                    <button
-                      onClick={() => {
-                        setCurrentView('about');
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="px-5 py-2.5 rounded bg-slate-100 hover:bg-slate-200 text-[#0B2545] font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
-                    >
-                      Learn About Firm →
-                    </button>
-                  </div>
-                </div>
-              </section>
-
-              {/* Featured Practice Services */}
-              <ServicesSection
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-                openServiceDetail={openServiceDetail}
+              {/* Minimal Practice Services Section */}
+              <HomeServicesMinimal
+                onNavigateToServices={() => {
+                  setCurrentView('services');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 openAppointmentModal={openAppointmentModal}
               />
 
-              {/* Sectors Overview */}
-              <IndustriesSection
+              {/* Minimal Industry Sectors Section */}
+              <HomeSectorsMinimal
+                onNavigateToSectors={() => {
+                  setCurrentView('industries');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 openAppointmentModal={openAppointmentModal}
               />
 
@@ -174,7 +152,7 @@ export default function App() {
             </motion.div>
           )}
 
-          {/* ================= PAGE: ABOUT ================= */}
+          {/* ================= PAGE: ABOUT (DETAILED FIRM PROFILE) ================= */}
           {currentView === 'about' && (
             <motion.div
               key="about"
@@ -211,7 +189,7 @@ export default function App() {
             </motion.div>
           )}
 
-          {/* ================= PAGE: SERVICES ================= */}
+          {/* ================= PAGE: SERVICES (DETAILED 60+ CATALOG WITH SEARCH & FILTERS) ================= */}
           {currentView === 'services' && (
             <motion.div
               key="services"
@@ -227,10 +205,10 @@ export default function App() {
                     Practice Disciplines
                   </div>
                   <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                    Statutory & Strategic CA Services
+                    Comprehensive Practice Catalog (60+ Services)
                   </h1>
                   <p className="text-slate-300 text-sm sm:text-base max-w-3xl">
-                    Comprehensive professional catalog spanning Income Tax, GST, Statutory Audit, Corporate ROC, Business Registration, NRI FEMA, and Financial Restructuring.
+                    Search and filter across our full practice areas: Income Tax, GST, Statutory Audit, Corporate ROC, Business Registration, NRI FEMA, and Financial Advisory.
                   </p>
                 </div>
               </div>
@@ -248,7 +226,7 @@ export default function App() {
             </motion.div>
           )}
 
-          {/* ================= PAGE: SECTORS ================= */}
+          {/* ================= PAGE: SECTORS (DETAILED 12 SECTORS) ================= */}
           {currentView === 'industries' && (
             <motion.div
               key="industries"
@@ -264,7 +242,7 @@ export default function App() {
                     Client Portfolios & Sectors
                   </div>
                   <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                    Industry Sectors Served in Jodhpur
+                    Industry Sectors Served in Jodhpur & Rajasthan
                   </h1>
                   <p className="text-slate-300 text-sm sm:text-base max-w-3xl">
                     Custom compliance frameworks, tax optimization, and subsidy filings tailored for handicraft exporters, industrial units, healthcare, startups, and NRIs.
